@@ -132,7 +132,7 @@ fn windows(p: P, x: i32, y: i32, w: i32, t: *const Tasks) void {
         if (top + 24 < 0) continue;
         const split = @divTrunc(w * 57, 100);
         p.label(x, top, split - 9, 14, .regular, .left, fmt(&buf, "#{d}  {s}", .{ win.window_id, std.mem.sliceTo(&win.title, 0) }), theme.ink, theme.bg);
-        const focus = win.window_id != 0 and win.window_id == t.windows.?.status.focused_window;
+        const focus = win.instance_id != 0 and win.instance_id == t.windows.?.status.focused_instance and win.window_id == t.windows.?.status.focused_window;
         const state = if (win.flags & a.window_service_flag_closing != 0) @as([]const u8, "Schließt") else if (win.flags & a.window_service_flag_minimized != 0) "Minimiert" else if (focus) "Fokus" else "Sichtbar";
         p.label(x + split, top, @divTrunc(w * 23, 100), 12, .regular, .left, state, if (focus) theme.accent else theme.sub, theme.bg);
         const last = @divTrunc(w * 80, 100);
